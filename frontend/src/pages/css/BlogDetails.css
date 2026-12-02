@@ -61,11 +61,11 @@
 
 .author-name {
     cursor: pointer;
+    text-decoration: underline;
 }
 
 .author-name:hover {
     color: #2563eb;
-    text-decoration: underline;
 }
 
 .blog-details-image {
