@@ -74,7 +74,6 @@
 
 .blog-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
     border-radius: 10px;
     overflow: hidden;
     display: flex;
@@ -119,15 +118,15 @@
 
 .blog-badge {
     background: #eff6ff;
-    color: #2563eb;
+    color: blue;
     font-size: 12px;
     font-weight: 600;
     padding: 3px 10px;
-    border-radius: 12px;
+    border-radius: 1px;
 }
 
 .blog-card-top small {
-    color: #64748b;
+    color: #6bebd7;
     font-size: 12px;
 }
 
