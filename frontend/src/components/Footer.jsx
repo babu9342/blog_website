@@ -28,8 +28,8 @@ const Footer=()=>{
                 <div className="footer-section">
                     <h4>Follow Us</h4>
                     <div className="footer-social">
-                        <a href="https://twitter.com" target="_blank" rel="noreferrer">
-                            Twitter
+                        <a href="https://x.com" target="_blank" rel="noreferrer">
+                            X
                         </a>
                         <a href="https://linkedin.com" target="_blank" rel="noreferrer">
                             LinkedIn

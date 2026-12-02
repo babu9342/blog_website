@@ -548,11 +548,11 @@ const BlogDetails=()=>{
                     <h3>Share this article</h3>
                     <div className="share-buttons">
                         <a
-                            href={`https://twitter.com/intent/tweet?text=${shareTitle}&url=${shareUrl}`}
+                            href={`https://x.com/intent/tweet?text=${shareTitle}&url=${shareUrl}`}
                             target="_blank"
                             rel="noreferrer"
                         >
-                            Twitter
+                            X
                         </a>
                         <a
                             href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
