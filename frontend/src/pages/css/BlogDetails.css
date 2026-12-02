@@ -14,13 +14,20 @@
 
 .back-link {
     display: inline-block;
-    color: #2563eb;
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 6px;
     text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
     margin-bottom: 25px;
+    transition: background-color 0.2s ease;
 }
 
 .back-link:hover {
-    text-decoration: underline;
+    background-color: #1d4ed8;
+    text-decoration: none;
 }
 
 .blog-details-header .blog-category {

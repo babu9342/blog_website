@@ -374,7 +374,7 @@ const BlogDetails=()=>{
             <div className="blog-details-page">
                 <div className="blog-details-container">
                     <h2>{error || "Blog not found."}</h2>
-                    <Link to="/blogs" className="back-link">Back to Blogs</Link>
+                    <Link to="/blogs" className="back-link">Back</Link>
                 </div>
             </div>
         );
@@ -456,7 +456,7 @@ const BlogDetails=()=>{
             <div className="blog-details-container">
 
                 <Link to="/blogs" className="back-link">
-                    ← Back to Blogs
+                    Back
                 </Link>
 
                 <div className="blog-details-header">
