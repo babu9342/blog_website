@@ -12,8 +12,17 @@ const db=require("./config/db")
 const scheduler = require("./jobs/scheduler");
 const {seedCategories} = require("./models/category");
 
+const allowedOrigins=[
+    "http://localhost:5173",
+    "https://blog-website-zoho.vercel.app"
+];
+
+if(process.env.CLIENT_URL){
+    allowedOrigins.push(process.env.CLIENT_URL.replace(/\/$/,""));
+}
+
 app.use(cors({
-    origin:"http://localhost:5173"
+    origin:allowedOrigins
 }))
 app.use(express.json())
 app.use(express.urlencoded({extended:true}))
@@ -58,7 +67,7 @@ const startServer=async ()=>{
 
         const port=process.env.PORT||5000;
 
-        app.listen(port,()=>{
+        app.listen(port,"0.0.0.0",()=>{
             console.log(
                 `server running on http://localhost:${port}`
             );

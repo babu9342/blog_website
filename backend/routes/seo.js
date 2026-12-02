@@ -6,11 +6,12 @@ const {getSitemap}=require("../controllers/seo");
 router.get("/sitemap.xml",getSitemap);
 
 router.get("/robots.txt",(req,res)=>{
+    const baseUrl=`${req.protocol}://${req.get("host")}`;
     const robots=`
 User-agent: *
 Allow: /
 
-Sitemap: http://localhost:5000/sitemap.xml
+Sitemap: ${baseUrl}/sitemap.xml
     `;
 
     res.type("text/plain");

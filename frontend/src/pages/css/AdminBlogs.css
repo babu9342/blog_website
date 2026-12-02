@@ -32,8 +32,9 @@
 .admin-blog-table{
     overflow-x:auto;
     background:white;
-    border:1px solid #e5e7eb;
-    border-radius:8px;
+    border:1px solid #e2e8f0;
+    border-radius:10px;
+    box-shadow:0 2px 6px rgba(15,23,42,0.04);
 }
 
 .admin-blog-table table{
@@ -45,7 +46,11 @@
 .admin-blog-table td{
     padding:16px;
     text-align:left;
-    border-bottom:1px solid #eee;
+    border-bottom:1px solid #f1f5f9;
+}
+
+.admin-blog-table tbody tr:hover td{
+    background:#f8fafc;
 }
 
 .admin-blog-table th{

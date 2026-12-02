@@ -91,7 +91,7 @@ const Home=()=>{
 
                 <div className="blog-info">
                     <div className="blog-card-top">
-                        <span>{blog.category?.name}</span>
+                        <span className="blog-badge">{blog.category?.name}</span>
                         <small>{formatDate(blog.createdAt)}</small>
                     </div>
                     <h3>{blog.title}</h3>
@@ -99,7 +99,7 @@ const Home=()=>{
 
                     <div className="blog-author">
                         <span>{blog.author?.name}</span>
-                        <Link to={`/blog/${blog.slug}`}>Read More</Link>
+                        <Link to={`/blog/${blog.slug}`}>Read More →</Link>
                     </div>
                 </div>
             </div>
@@ -113,19 +113,30 @@ const Home=()=>{
         <div className="home">
 
             <section className="hero">
-                <h1>Welcome to Tech Insights</h1>
-                <p>
-                    Explore the latest technologies,
-                    programming tutorials and industry updates.
-                </p>
-                <Link to="/blogs" className="explore-btn">
-                    Explore Blogs
-                </Link>
+                <div className="hero-content">
+                    <span className="hero-tag">Technology Blog &amp; Tutorials</span>
+                    <h1>Welcome to Tech Insights</h1>
+                    <p>
+                        Explore the latest technologies, programming tutorials,
+                        cloud engineering guides, and industry updates.
+                    </p>
+                    <div className="hero-actions">
+                        <Link to="/blogs" className="explore-btn">
+                            Explore Blogs
+                        </Link>
+                        <Link to="/categories" className="secondary-btn">
+                            Browse Categories
+                        </Link>
+                    </div>
+                </div>
             </section>
 
             {categoryList.length>0 && (
                 <section className="home-categories">
-                    <h2>Categories</h2>
+                    <div className="section-header">
+                        <h2>Explore by Category</h2>
+                        <Link to="/categories">All Categories →</Link>
+                    </div>
                     <div className="category-pills">
                         {categoryList.map((category)=>(
                             <Link
@@ -141,12 +152,15 @@ const Home=()=>{
             )}
 
             <section className="featured-blogs">
-                <h2>Featured Blogs</h2>
+                <div className="section-header">
+                    <h2>Featured Blogs</h2>
+                    <Link to="/blogs">View All →</Link>
+                </div>
 
                 {loading ? (
-                    <p>Loading blogs...</p>
+                    <p className="empty-state">Loading blogs...</p>
                 ):featuredBlogs.length===0 ? (
-                    <p>No featured blogs available.</p>
+                    <p className="empty-state">No featured blogs available yet.</p>
                 ):(
                     <div className="blog-container">
                         {featuredBlogs.map((blog)=>(
@@ -157,12 +171,15 @@ const Home=()=>{
             </section>
 
             <section className="latest-blogs">
-                <h2>Latest Blogs</h2>
+                <div className="section-header">
+                    <h2>Latest Blogs</h2>
+                    <Link to="/blogs">View All →</Link>
+                </div>
 
                 {loading ? (
-                    <p>Loading blogs...</p>
+                    <p className="empty-state">Loading blogs...</p>
                 ):latestBlogs.length===0 ? (
-                    <p>No blogs available.</p>
+                    <p className="empty-state">No blogs published yet.</p>
                 ):(
                     <div className="blog-container">
                         {latestBlogs.map((blog)=>(
@@ -173,12 +190,15 @@ const Home=()=>{
             </section>
 
             <section className="popular-blogs">
-                <h2>Popular Blogs</h2>
+                <div className="section-header">
+                    <h2>Popular Blogs</h2>
+                    <Link to="/blogs">View All →</Link>
+                </div>
 
                 {loading ? (
-                    <p>Loading blogs...</p>
+                    <p className="empty-state">Loading blogs...</p>
                 ):popularList.length===0 ? (
-                    <p>No popular blogs available.</p>
+                    <p className="empty-state">No popular blogs available yet.</p>
                 ):(
                     <div className="blog-container">
                         {popularList.map((blog)=>(

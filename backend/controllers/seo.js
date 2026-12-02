@@ -4,13 +4,7 @@ const getSitemap=async (req,res)=>{
     try{
         const blogs=await model.getSitemap();
 
-        if(!process.env.SITE_URL){
-            return res.status(500).json({
-                message:"SITE_URL is not configured"
-            });
-        }
-
-        const siteURL=process.env.SITE_URL.replace(/\/$/,"");
+        const siteURL=(process.env.SITE_URL || "https://blog-website-zoho.vercel.app").replace(/\/$/,"");
 
         const urls=blogs.map((blog)=>{
             return `

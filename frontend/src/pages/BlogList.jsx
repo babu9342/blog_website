@@ -202,7 +202,7 @@ const BlogList=()=>{
 
                                     <div className="blog-info">
                                         <div className="blog-card-top">
-                                            <span>{blog.category?.name}</span>
+                                            <span className="blog-badge">{blog.category?.name}</span>
                                             <small>{formatDate(blog.createdAt)}</small>
                                         </div>
                                         <h3>{blog.title}</h3>
@@ -212,7 +212,7 @@ const BlogList=()=>{
                                             <span>{blog.author?.name}</span>
 
                                             <Link to={`/blog/${blog.slug}`}>
-                                                Read More
+                                                Read More →
                                             </Link>
                                         </div>
                                     </div>
