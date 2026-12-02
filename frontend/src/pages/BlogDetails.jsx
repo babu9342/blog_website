@@ -14,6 +14,8 @@ const BlogDetails=()=>{
     const [copied,setCopied]=useState(false);
     const [loading,setLoading]=useState(true);
     const [error,setError]=useState("");
+    const [showAuthor,setShowAuthor]=useState(false);
+    const [author,setAuthor]=useState(null);
 
     const backendUrl=import.meta.env.VITE_API_URL
         ? import.meta.env.VITE_API_URL.replace(/\/api\/?$/,"")
@@ -28,6 +30,8 @@ const BlogDetails=()=>{
         try{
             setLoading(true);
             setError("");
+            setShowAuthor(false);
+            setAuthor(null);
 
             const res=await api.get(`/blogs/slug/${slug}`);
             setBlog(res.data.blog);
@@ -352,6 +356,29 @@ const BlogDetails=()=>{
         setTimeout(()=>setCopied(false),2000);
     };
 
+    const openAuthor=async()=>{
+        if(!blog?.author?.name){
+            return;
+        }
+
+        setAuthor(blog.author);
+        setShowAuthor(true);
+
+        if(!blog.author.bio && blog.author._id){
+            try{
+                const res=await api.get("/authors");
+                const list=res.data.author || [];
+                const found=list.find((item)=>item._id===blog.author._id);
+                if(found){
+                    setAuthor(found);
+                }
+            }
+            catch(err){
+                console.log(err);
+            }
+        }
+    };
+
     if(loading){
         return(
             <div className="blog-details-page">
@@ -463,7 +490,7 @@ const BlogDetails=()=>{
 
                     <div className="blog-meta">
 
-                        <span>
+                        <span className="author-name" onClick={openAuthor}>
                             By {blog.author?.name}
                         </span>
 
@@ -605,6 +632,39 @@ const BlogDetails=()=>{
                         })}
                     </div>
                 </section>
+            )}
+
+            {showAuthor && author && (
+                <div className="author-overlay" onClick={()=>setShowAuthor(false)}>
+                    <div className="author-card" onClick={(e)=>e.stopPropagation()}>
+                        <button className="close-btn" onClick={()=>setShowAuthor(false)}>
+                            ×
+                        </button>
+
+                        <div className="author-top">
+                            {author.profile ? (
+                                <img
+                                    src={getImageUrl(author.profile)}
+                                    alt={author.name}
+                                    className="author-img"
+                                />
+                            ):(
+                                <div className="author-avatar">
+                                    {author.name?.charAt(0).toUpperCase()}
+                                </div>
+                            )}
+
+                            <div>
+                                <span className="author-tag">Author</span>
+                                <h3>{author.name}</h3>
+                            </div>
+                        </div>
+
+                        <p className="author-bio">
+                            {author.bio || "No bio available."}
+                        </p>
+                    </div>
+                </div>
             )}
 
         </div>

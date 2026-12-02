@@ -3,7 +3,7 @@ const model=require("../models/author")
 //add author
 const addAuthor=async (req,res)=>{
     try {
-        const {name,bio}=req.body
+        const {name,bio,profile}=req.body
 
         if(!name)
         {
@@ -12,7 +12,7 @@ const addAuthor=async (req,res)=>{
             })
         }
 
-        const author=await model.createAuthor({name,bio})
+        const author=await model.createAuthor({name,bio,profile})
         res.status(201).json({
             message:"author created successfully",author
         })
@@ -43,9 +43,9 @@ const getAll=async (req,res)=>{
 //update author
 const updateAuthor=async (req,res)=>{
     try {
-        const {name,bio}=req.body
+        const {name,bio,profile}=req.body
 
-    const author=await model.update(req.params.id,{name,bio})
+    const author=await model.update(req.params.id,{name,bio,profile})
 
     if(!author)
     {

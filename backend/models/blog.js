@@ -112,7 +112,7 @@ const getById=async (id)=>{
     try {
         const result=await Blog.findById(id)
         .populate("category","name slug")
-        .populate("author","name")
+        .populate("author","name bio profile")
 
         return result
     } catch (error) {
@@ -127,7 +127,7 @@ const getBySlug=async (slug)=>{
     try {
         const result=await Blog.findOne({slug})
         .populate("category","name slug")
-        .populate("author","name");
+        .populate("author","name bio profile");
 
         return result;
     } catch (error) {
