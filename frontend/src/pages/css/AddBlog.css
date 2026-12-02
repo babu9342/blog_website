@@ -1,0 +1,143 @@
+
+.add-blog-page{
+    max-width:850px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.add-blog-header{
+    margin-bottom:25px;
+}
+
+.add-blog-header h1{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.add-blog-header p{
+    color:#666;
+}
+
+.add-blog-form{
+    background:white;
+    padding:30px;
+    border:1px solid #e5e7eb;
+    border-radius:8px;
+}
+
+.add-blog-form label{
+    display:block;
+    font-weight:600;
+    margin:18px 0 8px;
+}
+
+.add-blog-form input,
+.add-blog-form textarea,
+.add-blog-form select{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:5px;
+    font-size:15px;
+    font-family:inherit;
+    outline:none;
+}
+
+.add-blog-form input:focus,
+.add-blog-form textarea:focus,
+.add-blog-form select:focus{
+    border-color:#2563eb;
+}
+
+.add-blog-form textarea{
+    resize:vertical;
+}
+
+.add-blog-form small{
+    display:block;
+    color:#777;
+    margin-top:6px;
+}
+
+.add-blog-form h2{
+    margin-top:30px;
+    padding-top:20px;
+    border-top:1px solid #eee;
+}
+
+.featured-option{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:20px;
+}
+
+.featured-option input{
+    width:auto;
+}
+
+.featured-option label{
+    margin:0;
+}
+
+.add-blog-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+    margin-top:30px;
+}
+
+.add-blog-actions button{
+    padding:12px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.add-blog-actions button:first-child{
+    background:#e5e7eb;
+}
+
+.add-blog-actions button:last-child{
+    background:#2563eb;
+    color:white;
+}
+
+.add-blog-actions button:disabled{
+    opacity:0.6;
+    cursor:not-allowed;
+}
+
+.add-blog-error{
+    color:#dc2626;
+    margin-top:15px;
+}
+
+.editor-toolbar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:8px;
+}
+
+.editor-toolbar button{
+    padding:6px 12px;
+    border:1px solid #d1d5db;
+    border-radius:4px;
+    background:#f8fafc;
+    color:#374151;
+    font-size:13px;
+    cursor:pointer;
+}
+
+.editor-toolbar button:hover:not(:disabled){
+    border-color:#2563eb;
+    color:#2563eb;
+    background:#eff6ff;
+}
+
+.editor-toolbar button:disabled{
+    opacity:0.6;
+    cursor:not-allowed;
+}

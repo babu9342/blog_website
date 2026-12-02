@@ -1,0 +1,45 @@
+
+.about-page{
+    max-width:1000px;
+    margin:50px auto;
+    padding:0 20px;
+}
+
+.about-header{
+    text-align:center;
+    padding:50px 20px;
+    background:#eff6ff;
+    border-radius:10px;
+}
+
+.about-header h1{
+    font-size:36px;
+    color:#111827;
+    margin-bottom:15px;
+}
+
+.about-header p{
+    color:#6b7280;
+    font-size:17px;
+    line-height:1.7;
+}
+
+.about-content{
+    margin-top:40px;
+}
+
+.about-content h2{
+    color:#1f2937;
+    margin:25px 0 12px;
+}
+
+.about-content p,
+.about-content li{
+    color:#6b7280;
+    line-height:1.8;
+    font-size:16px;
+}
+
+.about-content ul{
+    padding-left:25px;
+}

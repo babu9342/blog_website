@@ -1,0 +1,103 @@
+
+.manage-authors{
+    max-width:1100px;
+    margin:50px auto;
+    padding:20px;
+}
+
+.author-page-header{
+    margin-bottom:30px;
+}
+
+.author-page-header h1{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.author-page-header p{
+    color:#666;
+}
+
+.author-form{
+    background:white;
+    padding:25px;
+    border:1px solid #e5e7eb;
+    border-radius:8px;
+    margin-bottom:40px;
+}
+
+.author-form h2,
+.author-list h2{
+    margin-bottom:20px;
+}
+
+.author-form label{
+    display:block;
+    margin:15px 0 8px;
+    font-weight:500;
+}
+
+.author-form input,
+.author-form textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:5px;
+    font-size:15px;
+    box-sizing:border-box;
+}
+
+.author-form-actions{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.author-form-actions button,
+.author-actions button{
+    padding:9px 15px;
+    border:none;
+    border-radius:5px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+.author-form-actions button:last-child{
+    background:#6b7280;
+}
+
+.author-error{
+    color:red;
+}
+
+.author-table{
+    overflow-x:auto;
+    border:1px solid #e5e7eb;
+    border-radius:8px;
+}
+
+.author-table table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.author-table th,
+.author-table td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid #eee;
+}
+
+.author-table th{
+    background:#f8fafc;
+}
+
+.author-actions{
+    display:flex;
+    gap:10px;
+}
+
+.author-actions button:last-child{
+    background:#dc2626;
+}

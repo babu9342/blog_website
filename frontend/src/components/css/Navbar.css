@@ -1,0 +1,76 @@
+
+.navbar{
+    width:100%;
+    background-color:#ffffff;
+    border-bottom:1px solid #e5e7eb;
+    padding:15px 0;
+}
+
+.nav-container{
+    max-width:1200px;
+    margin:auto;
+    padding:0 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#2563eb;
+    text-decoration:none;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#374151;
+    font-size:15px;
+}
+
+.nav-links a:hover{
+    color:#2563eb;
+}
+
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.nav-actions input{
+    padding:9px 12px;
+    border:1px solid #d1d5db;
+    border-radius:6px;
+    outline:none;
+}
+
+.login-btn{
+    background-color:#2563eb;
+    color:white;
+    padding:9px 15px;
+    border-radius:6px;
+    text-decoration:none;
+}
+
+.login-btn:hover{
+    background-color:#1d4ed8;
+}
+.logout-btn{
+    background:#dc2626;
+    color:white;
+    padding:10px 16px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.logout-btn:hover{
+    background:#b91c1c;
+}

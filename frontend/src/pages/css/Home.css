@@ -1,0 +1,163 @@
+.home {
+    padding-bottom: 40px;
+}
+
+.hero {
+    text-align: center;
+    padding: 70px 20px;
+    background: #eff6ff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.hero h1 {
+    font-size: 40px;
+    color: #111827;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 auto 25px;
+    color: #6b7280;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.explore-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.explore-btn:hover {
+    background: #1d4ed8;
+}
+
+.home-categories,
+.featured-blogs,
+.latest-blogs,
+.popular-blogs {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.home-categories h2,
+.featured-blogs h2,
+.latest-blogs h2,
+.popular-blogs h2 {
+    font-size: 26px;
+    color: #111827;
+    margin-bottom: 25px;
+}
+
+.category-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.category-pill {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 20px;
+    color: #374151;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.category-pill:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.blog-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.blog-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    padding-bottom: 15px;
+}
+
+.blog-image {
+    width: 100%;
+    height: 180px;
+    background: #dbeafe;
+    overflow: hidden;
+}
+
+.blog-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.blog-info {
+    padding: 15px;
+}
+
+.blog-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.blog-card-top small {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.blog-info span {
+    color: #2563eb;
+    font-size: 14px;
+}
+
+.blog-info h3 {
+    margin: 10px 0;
+    color: #1f2937;
+}
+
+.blog-info p {
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+.blog-author {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.blog-author a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.blog-author a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .blog-container {
+        grid-template-columns: 1fr;
+    }
+}
