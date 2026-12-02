@@ -204,7 +204,7 @@
 }
 
 .blogs-pagination button:disabled {
-    background: #cbd5e1;
+    background: #dee9f7;
     color: #64748b;
     cursor: not-allowed;
 }
