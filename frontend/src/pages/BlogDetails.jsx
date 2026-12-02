@@ -74,15 +74,6 @@ const BlogDetails=()=>{
         });
     };
 
-    const getReadTime=(text)=>{
-        if(!text){
-            return "1 min read";
-        }
-        const words=text.trim().split(/\s+/).length;
-        const mins=Math.max(1,Math.ceil(words/200));
-        return `${mins} min read`;
-    };
-
     const getHeadingId=(text,index)=>{
         const clean=text.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
         return `${clean || "heading"}-${index}`;
@@ -382,7 +373,6 @@ const BlogDetails=()=>{
 
     const imageUrl=getImageUrl(blog.featuredImage);
     const headings=getHeadings(blog.content);
-    const readTime=getReadTime(blog.content);
     const currentUrl=typeof window!=="undefined" ? window.location.href : "";
     const shareTitle=encodeURIComponent(blog.title);
     const shareUrl=encodeURIComponent(currentUrl);
@@ -479,10 +469,6 @@ const BlogDetails=()=>{
 
                         <span>
                             {formatDate(blog.createdAt)}
-                        </span>
-
-                        <span>
-                            {readTime}
                         </span>
 
                     </div>
@@ -582,7 +568,7 @@ const BlogDetails=()=>{
                         <div className="next-blog">
                             {nextBlog && (
                                 <Link to={`/blog/${nextBlog.slug}`}>
-                                    <small>Next Article →</small>
+                                    <small>Next Article</small>
                                     <span>{nextBlog.title}</span>
                                 </Link>
                             )}

@@ -212,7 +212,7 @@ const BlogList=()=>{
                                             <span>{blog.author?.name}</span>
 
                                             <Link to={`/blog/${blog.slug}`}>
-                                                Read More →
+                                                Read More
                                             </Link>
                                         </div>
                                     </div>

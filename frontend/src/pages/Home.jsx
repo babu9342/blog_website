@@ -99,7 +99,7 @@ const Home=()=>{
 
                     <div className="blog-author">
                         <span>{blog.author?.name}</span>
-                        <Link to={`/blog/${blog.slug}`}>Read More →</Link>
+                        <Link to={`/blog/${blog.slug}`}>Read More</Link>
                     </div>
                 </div>
             </div>
