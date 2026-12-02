@@ -1,4 +1,19 @@
+const path=require("path")
 const model=require("../models/blog")
+const imageModel=require("../models/image")
+
+const storeUploadedFile=async (file)=>{
+    const ext=path.extname(file.originalname).toLowerCase();
+    const filename=`${Date.now()}-${Math.round(Math.random()*1E9)}${ext}`;
+
+    await imageModel.saveImage({
+        filename,
+        contentType:file.mimetype,
+        data:file.buffer
+    });
+
+    return `/uploads/${filename}`;
+};
 
 const createSlug=(title)=>{
     return title.toLowerCase()
@@ -58,10 +73,13 @@ const addBlog=async (req,res)=>{
             })
         }
 
+        const featuredImagePath=req.file
+            ? await storeUploadedFile(req.file)
+            : "";
+
         const blog=await model.createBlog({
             title,slug,description,content,
-            featuredImage:req.file? `/uploads/${req.file.filename}`
-            :"",
+            featuredImage:featuredImagePath,
             category,author,
             tags:tags?JSON.parse(tags):[],
             status:blogStatus,
@@ -385,10 +403,8 @@ const updateBlog = async (req, res) => {
             }
         }
 
-        // Update image
         if (req.file) {
-            updateData.featuredImage =
-                `/uploads/${req.file.filename}`;
+            updateData.featuredImage = await storeUploadedFile(req.file);
         }
 
         const blog = await model.updateBlog(
@@ -436,16 +452,24 @@ const removeBlog=async (req,res)=>{
     }
 }
 
-const uploadImage=(req,res)=>{
-    if(!req.file){
-        return res.status(400).json({
-            message:"Please select an image"
+const uploadImage=async (req,res)=>{
+    try{
+        if(!req.file){
+            return res.status(400).json({
+                message:"Please select an image"
+            });
+        }
+
+        const url=await storeUploadedFile(req.file);
+
+        return res.status(201).json({
+            url
+        });
+    }catch(error){
+        return res.status(500).json({
+            message:error.message
         });
     }
-
-    return res.status(201).json({
-        url:`/uploads/${req.file.filename}`
-    });
 };
 
 module.exports={addBlog,getAll,getAdminAll,getSingleblog,getAdminBlog,updateBlog,removeBlog,uploadImage}

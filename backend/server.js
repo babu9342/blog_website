@@ -11,6 +11,7 @@ const app=express();
 const db=require("./config/db")
 const scheduler = require("./jobs/scheduler");
 const {seedCategories} = require("./models/category");
+const {getImageByName} = require("./models/image");
 
 const allowedOrigins=[
     "http://localhost:5173",
@@ -26,6 +27,20 @@ app.use(cors({
 }))
 app.use(express.json())
 app.use(express.urlencoded({extended:true}))
+
+app.get("/uploads/:filename",async (req,res,next)=>{
+    try{
+        const image=await getImageByName(req.params.filename);
+        if(!image){
+            return next();
+        }
+        res.set("Content-Type",image.contentType);
+        res.set("Cache-Control","public, max-age=31536000");
+        return res.send(image.data);
+    }catch(error){
+        return next();
+    }
+});
 
 app.use(
     "/uploads",
