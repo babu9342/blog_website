@@ -16,7 +16,7 @@ const BlogList=()=>{
 
     const backendUrl=import.meta.env.VITE_API_URL
         ? import.meta.env.VITE_API_URL.replace(/\/api\/?$/,"")
-        : "http://localhost:5000";
+        : "https://blog-website-tle9.onrender.com";
 
     useEffect(()=>{
         getCategories();

@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: http://localhost:5000/sitemap.xml
+Sitemap: https://blog-website-tle9.onrender.com/sitemap.xml
