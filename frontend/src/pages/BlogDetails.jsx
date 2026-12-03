@@ -586,7 +586,7 @@ const BlogDetails=()=>{
                         <div className="prev-blog">
                             {previousBlog && (
                                 <Link to={`/blog/${previousBlog.slug}`}>
-                                    <small>← Previous Article</small>
+                                    <small>Previous Article</small>
                                     <span>{previousBlog.title}</span>
                                 </Link>
                             )}

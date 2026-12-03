@@ -135,7 +135,7 @@ const Home=()=>{
                 <section className="home-categories">
                     <div className="section-header">
                         <h2>Explore by Category</h2>
-                        <Link to="/categories">All Categories →</Link>
+                        <Link to="/categories">All Categories</Link>
                     </div>
                     <div className="category-pills">
                         {categoryList.map((category)=>(
@@ -154,7 +154,7 @@ const Home=()=>{
             <section className="featured-blogs">
                 <div className="section-header">
                     <h2>Featured Blogs</h2>
-                    <Link to="/blogs">View All →</Link>
+                    <Link to="/blogs">View All</Link>
                 </div>
 
                 {loading ? (
@@ -173,7 +173,7 @@ const Home=()=>{
             <section className="latest-blogs">
                 <div className="section-header">
                     <h2>Latest Blogs</h2>
-                    <Link to="/blogs">View All →</Link>
+                    <Link to="/blogs">View All</Link>
                 </div>
 
                 {loading ? (
